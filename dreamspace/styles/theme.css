@@ -1,0 +1,873 @@
+/* ==========================================================================
+   DreamSpace — Soft Illustrated Cozy Design Theme
+   Palette: Cream, Peach, Sage Green, Dusty Pink, Warm Brown, Caramel, Muted Yellow
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FAF3E8;
+  --bg-parchment: #F3E7D4;
+  --bg-paper: #FFFDF8;
+  --bg-notebook: #FFF9EE;
+  --ink-brown: #5A4134;
+  --ink-soft: #7B5F50;
+  --ink-muted: #9D8170;
+
+  --peach: #F4C4AE;
+  --peach-deep: #E49373;
+  --sage: #A9C2A5;
+  --sage-deep: #71946D;
+  --dusty-pink: #E2B3B7;
+  --dusty-pink-deep: #C5838B;
+  --caramel: #C99363;
+  --caramel-deep: #9F6D40;
+  --butter: #F3D68C;
+  --butter-deep: #DFB553;
+  --sky-soft: #C7DCE3;
+
+  --outline: 2px solid #6E5243;
+  --outline-thin: 1.5px solid #8A6B5A;
+  --shadow-cozy: 3px 4px 0px rgba(90, 65, 52, 0.16);
+  --shadow-float: 0 10px 26px rgba(90, 65, 52, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --font-display: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  --font-body: "Trebuchet MS", "Hiragino Maru Gothic ProN", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-cream);
+  color: var(--ink-brown);
+  font-family: var(--font-body);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+/* Subtle paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    radial-gradient(rgba(155, 118, 92, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(120, 90, 70, 0.035) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+h1, h2, h3, h4, .hand-title {
+  font-family: var(--font-display);
+  color: var(--ink-brown);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   App Shell & Top Desk Ribbon HUD
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(244, 196, 174, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(169, 194, 165, 0.22), transparent 42%),
+    var(--bg-cream);
+}
+
+.hud-bar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--bg-paper);
+  border-bottom: var(--outline);
+  box-shadow: 0 4px 0 rgba(90, 65, 52, 0.09);
+  flex-wrap: wrap;
+}
+
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 6px;
+  background: var(--bg-notebook);
+  border: var(--outline);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-cozy);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.brand-badge:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--peach);
+  border: var(--outline-thin);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: var(--bg-notebook);
+  border: var(--outline-thin);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(90, 65, 52, 0.1);
+}
+
+.stat-pill.money {
+  background: #F6F0D8;
+}
+
+.stat-pill.rep {
+  background: #F8E8EA;
+}
+
+.stat-pill.day {
+  background: #E9F1E7;
+}
+
+.xp-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  background: var(--bg-paper);
+  border: var(--outline-thin);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.xp-track {
+  width: 64px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg-parchment);
+  border: 1.5px solid var(--ink-soft);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--butter-deep));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* ==========================================================================
+   Cozy Hand-drawn Buttons, Stickers & Notebook Cards
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  border: var(--outline);
+  background: var(--bg-paper);
+  color: var(--ink-brown);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  box-shadow: var(--shadow-cozy);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 rgba(90, 65, 52, 0.19);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 rgba(90, 65, 52, 0.18);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--peach);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #F0B69C;
+}
+
+.btn-sage {
+  background: #D6E4D2;
+}
+
+.btn-sage:hover:not(:disabled) {
+  background: #C4D8BF;
+}
+
+.btn-butter {
+  background: var(--butter);
+}
+
+.btn-pink {
+  background: #F0D1D4;
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--ink-muted);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.notebook-card {
+  position: relative;
+  background: var(--bg-paper);
+  border: var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-cozy);
+  padding: 16px;
+}
+
+.notebook-card.lined {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(165, 134, 112, 0.14) 28px
+  );
+  background-color: var(--bg-paper);
+}
+
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 18px;
+  background: rgba(244, 196, 174, 0.72);
+  border-left: 1.5px dashed rgba(90, 65, 52, 0.25);
+  border-right: 1.5px dashed rgba(90, 65, 52, 0.25);
+  box-shadow: 0 2px 3px rgba(90, 65, 52, 0.08);
+  pointer-events: none;
+}
+
+.washi-sage::before {
+  background: rgba(169, 194, 165, 0.75);
+  transform: translateX(-50%) rotate(1.8deg);
+}
+
+.washi-yellow::before {
+  background: rgba(243, 214, 140, 0.78);
+  transform: translateX(-50%) rotate(-1.2deg);
+}
+
+.sticker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-soft);
+  background: var(--bg-notebook);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sticker-tag.sage { background: #E3EFE0; }
+.sticker-tag.peach { background: #FCE6DC; }
+.sticker-tag.pink { background: #F8E4E6; }
+.sticker-tag.yellow { background: #FBF0CF; }
+
+/* ==========================================================================
+   Main Studio View (Interactive Illustrated Scene + Desk Navigation)
+   ========================================================================== */
+
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 16px;
+  align-items: start;
+}
+
+.studio-stage-wrap {
+  position: relative;
+  background: var(--bg-paper);
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cozy);
+  overflow: hidden;
+}
+
+.studio-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.studio-hotspot {
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.studio-hotspot:hover {
+  filter: drop-shadow(0 0 8px rgba(243, 214, 140, 0.95));
+  transform: scale(1.035);
+}
+
+.studio-hotspot-label {
+  pointer-events: none;
+}
+
+.studio-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bg-notebook);
+  border-top: var(--outline);
+}
+
+.studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notif-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--peach-deep);
+  color: #FFFDF8;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1.5px solid var(--ink-brown);
+}
+
+/* ==========================================================================
+   Sub-screen Navigation Tabs
+   ========================================================================== */
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed rgba(123, 95, 80, 0.35);
+}
+
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  padding: 7px 14px;
+  border-radius: 12px 12px 4px 4px;
+  border: var(--outline-thin);
+  background: var(--bg-parchment);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--bg-paper);
+  border: var(--outline);
+  box-shadow: 2px 3px 0 rgba(90, 65, 52, 0.14);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Interactive 2.5D Room Editor
+   ========================================================================== */
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr 295px;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  height: calc(100vh - 76px);
+  min-height: 620px;
+  padding: 12px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.editor-left {
+  grid-column: 1;
+  grid-row: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editor-center {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.editor-right {
+  grid-column: 3;
+  grid-row: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editor-bottom {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  background: var(--bg-paper);
+  border: var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-cozy);
+  padding: 10px 12px;
+}
+
+.room-canvas-frame {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  background: #EFE4D2;
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cozy);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.room-canvas-frame.evening {
+  background: #3B302C;
+}
+
+.room-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  user-select: none;
+  cursor: default;
+}
+
+.room-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assistant-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #FFF9E7;
+  border: var(--outline-thin);
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 rgba(90, 65, 52, 0.1);
+}
+
+.item-floating-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-paper);
+  border: var(--outline);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  z-index: 20;
+  flex-wrap: wrap;
+  max-width: 95%;
+}
+
+.catalog-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 4px;
+  scrollbar-width: thin;
+}
+
+.catalog-mini-card {
+  flex: 0 0 128px;
+  background: var(--bg-notebook);
+  border: var(--outline-thin);
+  border-radius: 12px;
+  padding: 7px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+  position: relative;
+}
+
+.catalog-mini-card:hover {
+  transform: translateY(-2px);
+  background: #FFFDF8;
+  border-color: var(--ink-brown);
+}
+
+.catalog-mini-card.selected {
+  background: #FCEAD9;
+  border: 2px solid var(--ink-brown);
+  box-shadow: 2px 3px 0 rgba(90, 65, 52, 0.18);
+}
+
+.catalog-mini-card.locked {
+  opacity: 0.55;
+}
+
+.discount-ribbon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--peach-deep);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 99px;
+  border: 1px solid var(--ink-brown);
+}
+
+/* ==========================================================================
+   Grids for Store, Clients, Portfolio, Academy, Quests
+   ========================================================================== */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.cards-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  background: var(--bg-notebook);
+  border: 1px solid rgba(123, 95, 80, 0.25);
+}
+
+.checklist-item.done {
+  background: #E4EFE1;
+  border-color: var(--sage-deep);
+}
+
+.checklist-item.bad {
+  background: #FBE4E4;
+  border-color: var(--dusty-pink-deep);
+}
+
+.score-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.score-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.score-bar-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg-parchment);
+  border: 1px solid var(--ink-muted);
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--sage-deep);
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   Modals & Toasts
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(65, 45, 36, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.16s ease;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-paper);
+  border: 2.5px solid var(--ink-brown);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 8px 0 rgba(70, 48, 38, 0.25);
+  padding: 20px;
+  position: relative;
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.toast-item {
+  background: var(--bg-paper);
+  border: var(--outline);
+  border-radius: 12px;
+  box-shadow: var(--shadow-cozy);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: auto;
+  animation: slideUp 0.22s ease;
+}
+
+/* ==========================================================================
+   Subtle Cozy Animations
+   ========================================================================== */
+
+@keyframes catBreathe {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(1.04) translateY(-1px); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cat-breathing {
+  animation: catBreathe 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.float-slow {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Mobile & Tablet Responsiveness
+   ========================================================================== */
+
+.mobile-editor-tabs {
+  display: none;
+  gap: 6px;
+}
+
+@media (max-width: 1120px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .editor-shell {
+    grid-template-columns: 1fr 270px;
+    height: auto;
+    min-height: 0;
+  }
+  .editor-left {
+    display: none;
+  }
+  .editor-left.mobile-open {
+    display: flex;
+    position: fixed;
+    inset: 60px 10px auto 10px;
+    max-height: 70vh;
+    z-index: 120;
+    background: var(--bg-paper);
+    border: var(--outline);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-float);
+  }
+  .editor-center {
+    grid-column: 1;
+  }
+  .editor-right {
+    grid-column: 2;
+  }
+  .mobile-editor-tabs {
+    display: flex;
+  }
+}
+
+@media (max-width: 780px) {
+  .hud-bar {
+    padding: 8px 10px;
+  }
+  .editor-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding: 8px;
+  }
+  .editor-center {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .room-canvas-frame {
+    min-height: 300px;
+    height: 50vh;
+  }
+  .editor-bottom {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .editor-right {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: none;
+  }
+  .editor-right.mobile-collapsed {
+    display: none;
+  }
+  .cards-grid, .cards-grid-wide {
+    grid-template-columns: 1fr;
+  }
+}
